@@ -1,6 +1,6 @@
 /* ===== CONFIGURE AQUI ===== */
 var MANICURE = "Lis";
-var WHATSAPP = "5571991792949"; // DDI + DDD + número, só dígitos (ex.: 5511999999999)
+var WHATSAPP = "5571999616093"; // DDI + DDD + número, só dígitos (ex.: 5511999999999)
 var ENDERECO = "Dias d’Ávila, BA";
 // Fotos do carrossel: ficam na pasta img/. Para trocar, substitua o arquivo (mesmo nome) ou altere o caminho abaixo.
 var SLIDES = [
