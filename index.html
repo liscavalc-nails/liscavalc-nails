@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lis Cavalc Nails · Agende seu horário</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d9667f' d='M12 21s-8-5.4-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.6-8 11-8 11z'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Lis Cavalc Nails</h1>
+  <p><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg> Unhas feitas com carinho e capricho</p>
+</header>
+
+<div class="carousel">
+  <div class="track" id="track"></div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<section>
+  <h2>Como funciona</h2>
+  <div class="card">
+    <p style="margin-bottom:14px">Atendimento com hora marcada, em ambiente tranquilo e com materiais higienizados. Agendar é simples:</p>
+    <ol class="steps">
+      <li><span>Toque em <b>“Faça seu agendamento”</b> e preencha seu nome, a data e o horário que prefere.</span></li>
+      <li><span>Descreva o modelo que você quer (cor e decoração) ou anexe uma foto de referência.</span></li>
+      <li><span>Ao enviar, você será levada ao <b>WhatsApp</b> da Lis com tudo preenchido.</span></li>
+      <li><span>Ela confirma a disponibilidade e o horário com você assim que possível.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>Tabela de preços</h2>
+  <div class="card">
+    <table>
+      <tr><td>Mão simples</td><td>R$ 30</td></tr>
+      <tr><td>Pé simples</td><td>R$ 30</td></tr>
+      <tr><td>Mão + pé</td><td>R$ 55</td></tr>
+      <tr><td>Esmaltação em gel</td><td>R$ 50</td></tr>
+      <tr><td>Alongamento em fibra/gel</td><td>R$ 120</td></tr>
+      <tr><td>Manutenção do alongamento</td><td>R$ 90</td></tr>
+      <tr><td>Decoração (por unha)</td><td>a partir de R$ 3</td></tr>
+      <tr><td>Remoção</td><td>R$ 20</td></tr>
+    </table>
+    <p class="note">* Valores de exemplo. Os preços reais podem variar conforme o modelo escolhido.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Localização</h2>
+  <div class="card">
+    <p id="addr"><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg> <span id="addrt">Atendimento em Dias d’Ávila, BA</span></p>
+    <p class="note" style="margin-bottom:12px">Atendimento somente com hora marcada.</p>
+    <a class="btn alt" id="maps" target="_blank" rel="noopener" style="margin-top:0">Abrir no mapa</a>
+  </div>
+</section>
+
+<footer>
+  <a href="https://www.instagram.com/liscavalc__nails" target="_blank" rel="noopener" style="color:var(--rose);text-decoration:none">@liscavalc__nails</a>
+  <p>© 2026 Lis Cavalc Nails</p>
+</footer>
+</main>
+
+<div class="fab"><button class="btn" id="open"><svg class="ic" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg> Faça seu agendamento</button></div>
+
+<dialog id="dlg">
+  <button class="x" id="close" aria-label="Fechar">×</button>
+  <div id="formWrap">
+    <h2>Agendar horário</h2>
+    <div>
+      <label for="nome">Seu nome</label>
+      <input id="nome" placeholder="Como posso te chamar?" autocomplete="name">
+      <div class="row">
+        <div><label for="data">Data</label><input type="date" id="data"></div>
+        <div><label for="hora">Horário</label><input type="time" id="hora"></div>
+      </div>
+      <label for="desc">Modelo da unha (cor e decoração)</label>
+      <textarea id="desc" placeholder="Ex.: rosa nude com francesinha e pedrinhas"></textarea>
+      <label for="foto">Foto de referência (opcional)</label>
+      <input type="file" id="foto" accept="image/*">
+      <img id="prev" alt="Prévia da foto">
+      <p class="note">Por limitação do WhatsApp, a foto precisa ser anexada por você na conversa que será aberta.</p>
+      <p class="note" id="err" style="color:#d33;display:none"></p>
+      <button class="btn" id="send" style="margin-top:16px">Enviar pelo WhatsApp</button>
+    </div>
+  </div>
+  <div class="ok" id="ok">
+    <div style="font-size:2.8rem;color:var(--rose)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+    <h3>Pedido enviado!</h3>
+    <p id="okmsg"></p>
+    <p class="note" id="okphoto" style="display:none">Não esqueça de anexar a foto de referência na conversa do WhatsApp.</p>
+    <a class="btn alt" id="again" href="#" style="margin-top:16px">Voltar ao site</a>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
